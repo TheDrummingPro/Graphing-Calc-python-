@@ -51,9 +51,18 @@ def plotGraph(): #takes previous info and plots the graph accordingly
         a, b, c = equationQ()
         y = a*(x**2) + b*(x) + c
         plt.plot(x, y)
-        diffX = float(input("What x value would you like to differentiate at? "))
-        m = 2*a*diffX + b
-        print("The gradient at x = " + str(diffX) + " is " + str(m))
+        x1 = float(input("What x value would you like to differentiate at? "))
+        
+        m = 2*a*x1 + b
+        y1 = a*(x1**2) + b*(x1) + c
+
+        print(x1, y1)
+
+        c1 = m*(-x1) + y1
+
+        y = m*x + c1
+        plt.plot(x, y, color="green")
+        
 
     elif typeEquation == "cu": #cubic option
         a, b, c, d = equationCu()
